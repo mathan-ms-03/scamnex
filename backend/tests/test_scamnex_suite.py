@@ -60,6 +60,7 @@ def test_ssrf_protection_blocks_internal_targets():
         "http://169.254.169.254/latest/meta-data/",
         "http://10.0.0.5/internal",
         "http://192.168.1.1/router",
+        "http://[64:ff9b::7f00:1]/admin",
         "file:///etc/passwd",
     ]:
         safe, _, reason = validate_public_url_ssrf_safe(bad_url)

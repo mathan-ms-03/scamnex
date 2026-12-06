@@ -105,7 +105,7 @@ def _persist_scan(
                 title=f"High Risk Detection: {investigation['scam_category']}",
                 message=f"Scan {req.id[:8]} scored {investigation['risk_score']}/100 ({investigation['verdict']}). Review recommended precautions.",
                 notification_type="scan",
-                link_url=f"/investigations/{req.id}",
+                link_url=f"/investigations/view?id={req.id}",
             )
         )
 

@@ -95,9 +95,16 @@ npm run build
 
 ---
 
-## Production Deployment (PostgreSQL / Supabase + HTTPS)
+## Production Deployment (GitHub Pages Frontend + Hosted FastAPI Backend)
 
+### 1. Frontend on GitHub Pages
+GitHub Pages hosts static frontend assets (`frontend/out/`) automatically via [deploy-pages.yml](.github/workflows/deploy-pages.yml):
+1. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Deploy the FastAPI backend (see Step 2) and add its HTTPS URL in **Settings → Secrets and variables → Actions → Variables** as `NEXT_PUBLIC_API_URL` (e.g. `https://scamnex-api.onrender.com`).
+3. Every push to `main` builds `frontend/` with `GITHUB_PAGES=true` (`output: "export"`, `basePath: "/scamnex"`) and publishes to `https://mathan-ms-03.github.io/scamnex/`.
+
+### 2. Backend (`FastAPI` + `PostgreSQL / Supabase`)
+GitHub Pages only serves static HTML/JS/CSS and cannot execute Python servers or store server-side secrets. Deploy `backend/` using [backend/Dockerfile](backend/Dockerfile) or [render.yaml](render.yaml):
 1. Apply database migrations in `database/migrations/` (`001_initial_schema.sql`, `002_rls_and_retention.sql`, `003_seed_education_and_demo.sql`) to your PostgreSQL or Supabase project.
-2. Set `DATABASE_URL=postgresql+psycopg://...` and strong `JWT_SECRET_KEY` in server environment variables.
+2. Set `DATABASE_URL=postgresql+psycopg://...`, `CORS_ORIGINS=https://mathan-ms-03.github.io,http://localhost:3000`, and a strong `JWT_SECRET_KEY` in server environment variables.
 3. Configure optional server-side keys (`GEMINI_API_KEY`, `GOOGLE_SAFE_BROWSING_API_KEY`, `VIRUSTOTAL_API_KEY`, `URLSCAN_API_KEY`). Never prefix secret keys with `NEXT_PUBLIC_`.
-4. Deploy backend behind HTTPS reverse proxy (e.g., Cloud Run / Render / Fly.io / Railway) and frontend on Vercel / Node container with `NEXT_PUBLIC_API_URL` pointing to your HTTPS backend origin.

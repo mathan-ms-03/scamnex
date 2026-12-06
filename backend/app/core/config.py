@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     APP_URL: str = "http://localhost:3000"
     API_BASE_URL: str = "http://localhost:8000"
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,https://mathan-ms-03.github.io"
 
     JWT_SECRET_KEY: str = "scamnex-dev-secret-change-in-production-64-chars-minimum-0001"
     JWT_ALGORITHM: str = "HS256"

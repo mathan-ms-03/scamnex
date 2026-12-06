@@ -75,7 +75,7 @@ export default function SavedInvestigationsPage() {
                   </p>
                 )}
                 <Link
-                  href={`/investigations/${item.scan_id}`}
+                  href={`/investigations/view?id=${item.scan_id}`}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16D9F5] hover:underline"
                 >
                   Open Full Investigation <ArrowRight className="w-3.5 h-3.5" />

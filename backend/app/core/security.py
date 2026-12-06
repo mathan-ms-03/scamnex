@@ -100,9 +100,17 @@ def sanitize_text_input(text: str, max_length: int = 25000) -> str:
     return cleaned.strip()[:max_length]
 
 
+NAT64_PREFIX = ipaddress.IPv6Network("64:ff9b::/96")
+
+
 def is_ip_disallowed(ip_str: str) -> bool:
     try:
         ip_obj = ipaddress.ip_address(ip_str)
+        if isinstance(ip_obj, ipaddress.IPv6Address):
+            if ip_obj.ipv4_mapped is not None:
+                ip_obj = ip_obj.ipv4_mapped
+            elif ip_obj in NAT64_PREFIX:
+                ip_obj = ipaddress.IPv4Address(int(ip_obj) & 0xFFFFFFFF)
         return (
             ip_obj.is_private
             or ip_obj.is_loopback

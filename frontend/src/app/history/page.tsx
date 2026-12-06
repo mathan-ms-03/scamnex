@@ -94,7 +94,7 @@ export default function ScanHistoryPage() {
 
                     <div className="flex items-center gap-2 shrink-0">
                       <Link
-                        href={`/investigations/${s.scan_id}`}
+                        href={`/investigations/view?id=${s.scan_id}`}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold scamnex-elevated hover:border-[#16D9F5]"
                       >
                         Inspect <ArrowRight className="w-3.5 h-3.5" />

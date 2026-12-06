@@ -218,7 +218,7 @@ export default function DashboardPage() {
                     return (
                       <Link
                         key={item.scan_id}
-                        href={`/investigations/${item.scan_id}`}
+                        href={`/investigations/view?id=${item.scan_id}`}
                         className="block scamnex-elevated rounded-xl p-3 hover:border-[#16D9F5] transition-colors"
                       >
                         <div className="flex items-center justify-between gap-2">

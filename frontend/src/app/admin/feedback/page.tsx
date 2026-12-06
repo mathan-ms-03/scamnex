@@ -50,7 +50,7 @@ export default function AdminFeedbackPage() {
                 <p className="text-sm text-slate-700 dark:text-slate-200">
                   <strong>User Reason:</strong> {fp.false_positive_reason}
                 </p>
-                <Link href={`/investigations/${fp.scan_id}`} className="inline-block text-xs font-bold text-[#16D9F5] hover:underline">
+                <Link href={`/investigations/view?id=${fp.scan_id}`} className="inline-block text-xs font-bold text-[#16D9F5] hover:underline">
                   Inspect Investigation →
                 </Link>
               </div>
