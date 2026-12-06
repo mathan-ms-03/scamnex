@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-jakarta: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-jetbrains: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg-primary: #F5F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EDF3FA;
+  --text-primary: #07111F;
+  --text-secondary: #475569;
+  --border-subtle: #DCE5F2;
+  --grid-line: rgba(11, 23, 40, 0.05);
+}
+
+html.dark {
+  --bg-primary: #07111F;
+  --bg-surface: #0B1728;
+  --bg-elevated: #102038;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border-subtle: #1A2E4B;
+  --grid-line: rgba(22, 217, 245, 0.05);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+.scamnex-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.scamnex-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.scamnex-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Accessible focus outline */
+*:focus-visible {
+  outline: 2px solid #16D9F5;
+  outline-offset: 2px;
+}
